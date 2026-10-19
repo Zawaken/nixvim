@@ -6,6 +6,7 @@
     plugins.mini = {
       enable = true;
       modules = {
+        surround = { };
         pairs = { };
         comment = { };
         align = { };
