@@ -1,9 +1,8 @@
 { config, lib, pkgs, ... }:
 lib.mkModule config "telescope" {
-  extraFiles = builtins.listToAttrs (map (name: {
-    name = "lua/pickers/${name}";
-    value.source = ./lua/pickers/${name};
-  }) (builtins.attrNames (builtins.readDir ./lua/pickers)));
+  luaModules = [
+    ./lua
+  ];
 
   plugins = {
     sqlite-lua.enable = true;

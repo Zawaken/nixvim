@@ -1,10 +1,14 @@
 { config, lib, ... }:
-{
-  options.modules.whichkey.enable = lib.mkEnableOption "whichkey";
-
-  config = lib.mkIf config.modules.whichkey.enable {
-    plugins.which-key = {
-      enable = true;
+lib.mkModule config "whichkey" {
+  plugins.which-key = {
+    enable = true;
+    settings = {
+      preset = "helix";
+      delay = 500;
+      keys = {
+        scroll_down = "<C-Down>";
+        scroll_up = "<C-Up>";
+      };
     };
   };
 }

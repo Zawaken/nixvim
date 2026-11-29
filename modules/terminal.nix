@@ -1,16 +1,11 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 lib.mkModule config "terminal" {
-  plugins = {
-    toggleterm = {
-      enable = true;
-      settings = {
-        direction = "float";
-        open_mapping = "[[<M-n>]]";
-        size = 30;
-      };
+  plugins.toggleterm = {
+    enable = true;
+    settings = {
+      direction = "float";
+      open_mapping = "[[<M-n>]]";
+      float_opts.border = "curved";
     };
   };
-  keymaps = with lib.utils.keymaps; [
-    (mkKeymap' "<leader>t" "<CMD>ToggleTerm<CR>" "Toggle Zen")
-  ];
 }

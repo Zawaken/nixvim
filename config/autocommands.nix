@@ -31,5 +31,15 @@
         end
       end'';};
     }
+    {
+      event = [ "BufWinLeave" "BufWritePost" ];
+      pattern = [ "?*" ];
+      command = "if &buftype == '' | silent! mkview | endif";
+    }
+    {
+      event = [ "BufWinEnter" ];
+      pattern = [ "?*" ];
+      command = "if &buftype == '' | silent! loadview | endif";
+    }
   ];
 }

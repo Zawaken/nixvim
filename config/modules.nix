@@ -6,50 +6,67 @@
 # in
 {
   options = {
-    utils = lib.mkOption rec {
-      type = lib.types.listOf <| lib.types.either lib.types.path <| lib.types.attrsOf lib.types.str;
-      default = lib.filesystem.concatPaths {
-        paths = [../utils];
-        suffix = ".lua";
-        filterDefault = false;
-      };
-      description = "List of lua files or attribute sets with inline lua code to be added to the lua/utils directory";
-      apply = paths: default ++ paths;
+    luaModules = lib.mkOption {
+      type = with lib.types; listOf (either path (attrsOf str));
+      default = [ ];
+      description = "List of lua files/directories or attribute sets with inline lua code, each added to the lua/ directory under its own name";
     };
   };
   config = {
-    # TODO: Merge files/strings with same name
-    #  Might need to add local M = {} to the top of the file and return M at end
     extraFiles = let
-      attrUtils = builtins.filter builtins.isAttrs config.utils;
-      pathUtils = builtins.filter builtins.isPath config.utils;
+      attrUtils = builtins.filter builtins.isAttrs config.luaModules;
+      pathUtils = builtins.filter builtins.isPath config.luaModules;
 
-      attrFiles =
-        builtins.concatLists
-        <| builtins.map (
+      isDir = util:
+        (builtins.readDir (dirOf util))."${baseNameOf (toString util)}" or null == "directory";
+
+      attrFiles = builtins.concatLists (
+        map (
           util:
-            builtins.map (name: {
-              name = "lua/utils/${name}.lua";
-              value = {text = builtins.getAttr name util;};
-            })
-            <| builtins.attrNames util
-        )
-        attrUtils;
+            map (name: {
+              name = "lua/${name}.lua";
+              value.text = builtins.getAttr name util;
+            }) (builtins.attrNames util)
+        ) attrUtils
+      );
 
-      pathFiles =
-        builtins.map (util: {
-          name = "lua/utils/${builtins.baseNameOf (toString util)}";
-          value = {source = util;};
-        })
-        pathUtils;
+      pathFiles = builtins.concatMap (
+        util:
+          if isDir util
+          then
+            map (luaFile: {
+              name = "lua/${lib.removePrefix "${toString util}/" (toString luaFile)}";
+              value.source = luaFile;
+            }) (lib.filesystem.concatPaths {
+              paths = [ util ];
+              suffix = ".lua";
+              filterDefault = false;
+            })
+          else [
+            {
+              name = "lua/${baseNameOf (toString util)}";
+              value.source = util;
+            }
+          ]
+      ) pathUtils;
+
+      sharedUtilFiles = map (util: {
+        name = "lua/utils/${baseNameOf (toString util)}";
+        value.source = util;
+      }) (lib.filesystem.concatPaths {
+        paths = [ ../utils ];
+        suffix = ".lua";
+        filterDefault = false;
+      });
     in
-      builtins.listToAttrs <| attrFiles ++ pathFiles;
+      builtins.listToAttrs (attrFiles ++ pathFiles ++ sharedUtilFiles);
     modules = lib.enable [
-      "bufferline"
+      "buffers"
       "completions"
       "folds"
       "dap"
       "formatting"
+      "git"
       "linting"
       "lsp"
       "lualine"
@@ -63,6 +80,7 @@
       "terminal"
       "todo"
       "treesitter"
+      "trouble"
       "whichkey"
       "zen"
     ]
@@ -78,10 +96,7 @@
     plugins = lib.enable [
       "nix"
       "neocord"
-      "trouble"
-      "gitsigns"
       "intellitab"
-      "web-devicons"
     ];
 
     # plugins = builtins.listToAttrs (map (name: {

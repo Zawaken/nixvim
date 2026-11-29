@@ -6,7 +6,7 @@
 }:
 # TODO: Lazy load on { "InsertEnter", "CmdwinEnter", "CmdlineEnter" },
 lib.mkModule config "completions" {
-  utils = [
+  luaModules = [
     ./blink.lua
   ];
 
@@ -45,7 +45,7 @@ lib.mkModule config "completions" {
           };
 
           providers = let
-            useKindName = name: lib.nixvim.mkRaw "require('utils.blink').use_kind_name('${name}')";
+            useKindName = name: lib.nixvim.mkRaw "require('blink').use_kind_name('${name}')";
           in {
             buffer.min_keyword_length = 5;
             snippets.min_keyword_length = 3;
@@ -104,8 +104,8 @@ lib.mkModule config "completions" {
 
               components = {
                 label = {
-                  text = lib.nixvim.mkRaw "require('utils.blink').colorize_text";
-                  highlight = lib.nixvim.mkRaw "require('utils.blink').colorize_highlights";
+                  text = lib.nixvim.mkRaw "require('blink').colorize_text";
+                  highlight = lib.nixvim.mkRaw "require('blink').colorize_highlights";
                 };
               };
             };
@@ -124,8 +124,8 @@ lib.mkModule config "completions" {
             preset = "inherit";
 
             "<Esc>" = [
-              (lib.nixvim.mkRaw "require('utils.blink').actions.hide_and_leave_insert")
-              (lib.nixvim.mkRaw "require('utils.blink').actions.cmdline_fallback")
+              (lib.nixvim.mkRaw "require('blink').actions.hide_and_leave_insert")
+              (lib.nixvim.mkRaw "require('blink').actions.cmdline_fallback")
             ];
             "<Tab>" = [
               "select_next"
@@ -172,7 +172,7 @@ lib.mkModule config "completions" {
 
           "<Tab>" = [
             "snippet_forward"
-            (lib.nixvim.mkRaw "require('utils.blink').actions.select_next_or_indent")
+            (lib.nixvim.mkRaw "require('blink').actions.select_next_or_indent")
             "fallback"
           ];
           "<S-Tab>" = [
@@ -181,11 +181,11 @@ lib.mkModule config "completions" {
             "fallback"
           ];
           "<Down>" = [
-            (lib.nixvim.mkRaw "require('utils.blink').actions.select_next_and_wrap_if_in_list")
+            (lib.nixvim.mkRaw "require('blink').actions.select_next_and_wrap_if_in_list")
             "fallback"
           ];
           "<Up>" = [
-            (lib.nixvim.mkRaw "require('utils.blink').actions.select_prev_and_wrap_if_in_list")
+            (lib.nixvim.mkRaw "require('blink').actions.select_prev_and_wrap_if_in_list")
             "fallback"
           ];
           "<C-Space>" = [
@@ -196,8 +196,8 @@ lib.mkModule config "completions" {
             "fallback"
           ];
           "<Esc>" = [
-            (lib.nixvim.mkRaw "require('utils.blink').actions.cancel_and_leave_insert")
-            (lib.nixvim.mkRaw "require('utils.blink').actions.hide_and_leave_insert")
+            (lib.nixvim.mkRaw "require('blink').actions.cancel_and_leave_insert")
+            (lib.nixvim.mkRaw "require('blink').actions.hide_and_leave_insert")
             "fallback"
           ];
         };

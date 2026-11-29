@@ -11,5 +11,6 @@
         CopyMode()
       end
     '') "Enter CopyMode")
+    (mkKeymap' "<leader>s" ":%!sort<CR>" "Sort lines")
   ];
 }
