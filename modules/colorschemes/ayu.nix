@@ -1,7 +1,10 @@
 { config, lib, ... }:
 lib.utils.mkColorschemeModule config "ayu" {
+  opts.background = lib.mkIf (config.modules.colorschemes.variant == "light") "light";
+
   colorschemes.ayu = {
     enable = true;
+    settings.mirage = config.modules.colorschemes.variant == "mirage";
 
     settings.overrides =
       {

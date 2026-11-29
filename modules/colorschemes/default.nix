@@ -8,6 +8,13 @@
         description = "The colorscheme to use.";
       };
 
+      variant = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        example = "mirage";
+        description = "Variant of the selected colorscheme.";
+      };
+
       transparent = lib.mkEnableOption "transparent colorscheme background";
     };
   };
