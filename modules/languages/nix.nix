@@ -1,7 +1,7 @@
 { inputs, config, lib, pkgs, ... }:
 lib.utils.mkLanguageModule config "nix" {
   plugins = {
-    # hmts.enable = true;
+    hmts.enable = false;
 
     lsp.servers = {
       statix.enable = true;
@@ -47,12 +47,25 @@ lib.utils.mkLanguageModule config "nix" {
     };
 
     conform-nvim.settings = {
-      formatters_by_ft.nix = ["alejandra"];
+      formatters_by_ft.nix = ["nixfmt"];
 
-      formatters.alejandra = {
-        command = lib.getExe pkgs.alejandra;
-        args = ["--quiet" "-"];
+      formatters = {
+        nixfmt.command = lib.getExe pkgs.nixfmt;
+
+        alejandra = {
+          command = lib.getExe pkgs.alejandra;
+          args = ["--quiet" "-"];
+        };
       };
     };
   };
+
+  files."ftplugin/nix.lua".keymaps = with lib.utils.keymaps; [
+    (mkBufferKeymap' "<leader>tf" (lib.nixvim.mkRaw ''
+      function()
+        require('lz.n').trigger_load('telescope.nvim')
+        require('pickers').formatterPicker({ "nixfmt", "alejandra" })
+      end
+    '') "Pick formatter")
+  ];
 }

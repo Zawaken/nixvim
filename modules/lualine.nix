@@ -7,7 +7,6 @@
       enable = true;
       settings = {
         options = {
-          theme = "tokyonight";
           sectionSeparators.left = "";
           sectionSeparators.right = "";
           componentSeparators.left = "";

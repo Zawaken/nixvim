@@ -16,7 +16,6 @@ options.modules.treesitter.enable = lib.mkEnableOption "treesitter";
             enable = true;
             additional_vim_regex_highlighting = false;
           };
-          folding.enable = true;
         };
       };
       treesitter-context = {

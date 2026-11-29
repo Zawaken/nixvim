@@ -6,6 +6,7 @@
     plugins.obsidian = {
       enable = true;
       settings = {
+        legacy_commands = false;
         picker.name = lib.mkIf config.modules.telescope.enable "telescope.nvim";
         workspaces = [
           {

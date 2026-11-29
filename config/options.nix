@@ -11,7 +11,8 @@
       cursorline = false;
       signcolumn = "yes";
       wrap = false;
-      foldmethod = "syntax";
+      foldmethod = "expr";
+      foldexpr = "v:lua.vim.treesitter.foldexpr()";
 
       number = true;
       relativenumber = true;

@@ -45,11 +45,12 @@
     in
       builtins.listToAttrs <| attrFiles ++ pathFiles;
     modules = lib.enable [
-      [ "colorscheme" "tokyonight"]
       "bufferline"
       "completions"
       "folds"
       "dap"
+      "formatting"
+      "linting"
       "lsp"
       "lualine"
       "mini"
@@ -60,11 +61,16 @@
       "snacks"
       "telescope"
       "terminal"
+      "todo"
       "treesitter"
       "whichkey"
       "zen"
     ]
       // {
+        colorschemes = {
+          selected = "tokyonight";
+          transparent = true;
+        };
         languages = {
           all.enable = true;
         };
